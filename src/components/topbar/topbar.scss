@@ -1,0 +1,127 @@
+@import '../../global.scss';
+
+.topbar {
+  width: 100%;
+  height: 70px;
+  background-color: white;
+  color: $mainColor;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.5s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  @include mobile {
+    height: 60px;
+  }
+
+  .wrapper {
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+
+    @include mobile {
+      padding: 10px 15px;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+
+      .logo {
+        font-size: 36px;
+        font-weight: 700;
+        text-decoration: none;
+        color: inherit;
+        margin-right: 40px;
+        letter-spacing: 1px;
+
+        @include mobile {
+          font-size: 28px;
+          margin-right: 20px;
+        }
+      }
+
+      .itemContainer {
+        display: flex;
+        align-items: center;
+        margin-left: 30px;
+
+        @include mobile {
+          display: none;
+        }
+
+        @include tablet {
+          margin-left: 15px;
+        }
+
+        .icon {
+          font-size: 18px;
+          margin-right: 5px;
+          color: $accentColor;
+        }
+
+        span {
+          font-size: 14px;
+          font-weight: 500;
+          white-space: nowrap;
+
+          @include tablet {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+    .right {
+      .hamburger {
+        width: 30px;
+        height: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        z-index: 1001;
+
+        span {
+          width: 100%;
+          height: 3px;
+          background-color: $mainColor;
+          border-radius: 2px;
+          transform-origin: left;
+          transition: all 0.3s ease;
+        }
+      }
+    }
+  }
+
+  &.active {
+    background-color: $mainColor;
+    color: white;
+    box-shadow: none;
+
+    .wrapper {
+      .right {
+        .hamburger {
+          span {
+            background-color: white;
+
+            &:first-child {
+              transform: rotate(45deg);
+            }
+
+            &:nth-child(2) {
+              opacity: 0;
+            }
+
+            &:last-child {
+              transform: rotate(-45deg);
+            }
+          }
+        }
+      }
+    }
+  }
+}

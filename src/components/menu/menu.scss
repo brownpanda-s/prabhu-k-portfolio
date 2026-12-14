@@ -1,0 +1,58 @@
+@import '../../global.scss';
+
+.menu {
+  width: 300px;
+  height: 100vh;
+  background-color: $mainColor;
+  position: fixed;
+  top: 0;
+  right: -300px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+
+  @include mobile {
+    width: 250px;
+    right: -250px;
+  }
+
+  &.active {
+    right: 0;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    li {
+      margin: 20px 0;
+      text-align: center;
+
+      a {
+        font-size: 28px;
+        font-weight: 300;
+        color: white;
+        text-decoration: none;
+        display: block;
+        padding: 15px 0;
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+
+        &:hover {
+          color: $accentColor;
+          font-weight: 500;
+          transform: scale(1.05);
+        }
+
+        @include mobile {
+          font-size: 22px;
+        }
+      }
+    }
+  }
+}
